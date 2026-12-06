@@ -9,5 +9,5 @@
 - Money is integer paise, GST rate is basis points, quantities are smallest units. Never use floats for money.
 - Stock is only changed by inserting `stock_movements`; never update a stock number.
 - Bills, credit notes, registers, movements and the audit log are never deleted, only cancelled with a reason.
-- `src/lib/contracts/` (zod) is the API contract; update `docs/API_CONTRACTS.md` with it.
+- `src/lib/contracts/` (zod) is the API contract; update section 11 of `docs/ARCHITECTURE.md` with it.
 - Theme: Royal Blue #245BFF primary; orange #FF8A00, #FFF7ED, #FED7AA accents; flat colours, no gradients.

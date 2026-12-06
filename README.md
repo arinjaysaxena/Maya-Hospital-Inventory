@@ -3,8 +3,7 @@
 Offline-first pharmacy billing (GST invoices) and package tabs for Maya Hospital & Multi Speciality
 Centre. Installed on counter PCs as a PWA.
 
-- Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- API contracts: [docs/API_CONTRACTS.md](docs/API_CONTRACTS.md) (zod source: `src/lib/contracts/`)
+- Architecture and API contracts: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (contracts in §11; zod source: `src/lib/contracts/`)
 - Database: [supabase/migrations/](supabase/migrations/)
 
 ## Stack
