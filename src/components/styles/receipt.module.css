@@ -1,0 +1,51 @@
+/* Receipt. Ported from the Maya Hospital Reception app so both apps look the same. */
+
+.receipt {
+  flex-direction:column;
+  gap:22px;
+  display:flex;
+}
+
+.receiptHead {
+  border-bottom:1px solid var(--line-100);
+  align-items:center;
+  gap:14px;
+  padding-bottom:18px;
+  display:flex;
+}
+
+.hospital {
+  color:var(--navy-800);
+  font-family:var(--font-brand);
+  font-size:20px;
+}
+
+.sub {
+  color:var(--slate-600);
+  font-family:var(--font-alt);
+  font-size:13px;
+  font-weight:400;
+}
+
+.total {
+  border-radius:var(--radius-control);
+  background:var(--grad-soft);
+  color:var(--slate-600);
+  justify-content:space-between;
+  align-items:baseline;
+  padding:18px 20px;
+  font-size:14px;
+  display:flex;
+}
+
+.total strong {
+  color:var(--navy-900);
+  font-size:26px;
+  font-weight:500;
+}
+
+@media print {
+  .printButton {
+    display:none;
+  }
+}

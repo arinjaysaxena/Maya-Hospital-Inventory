@@ -1,25 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cinzel, Montserrat, Montserrat_Alternates } from "next/font/google";
+import { AppShell } from "@/components/app-shell";
 import { ServiceWorkerRegister } from "@/components/sw-register";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// Same typefaces as the Maya Hospital Reception app.
+const cinzel = Cinzel({ variable: "--font-cinzel", subsets: ["latin"], weight: "400" });
+const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"] });
+const montserratAlt = Montserrat_Alternates({ variable: "--font-montserrat-alt", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
   title: "Maya Pharmacy & Inventory",
   description: "Pharmacy billing, package tabs and inventory for Maya Hospital & Multi Speciality Centre",
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/brand/icon-192.png", apple: "/brand/apple-touch-icon.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#245BFF" };
+export const viewport: Viewport = { themeColor: "#12314e" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">
+    <html lang="en-IN" className={`${cinzel.variable} ${montserrat.variable} ${montserratAlt.variable}`}>
+      <body>
         <ServiceWorkerRegister />
-        {children}
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

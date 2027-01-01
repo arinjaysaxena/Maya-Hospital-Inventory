@@ -1,35 +1,150 @@
 @import "tailwindcss";
 
-/* Maya Hospital theme — flat colours only, no gradients. */
-@theme {
-  --color-royal: #245bff;
-  --color-royal-dark: #1a46cc;
-  --color-royal-50: #eef2ff;
-  --color-orange: #ff8a00;
-  --color-orange-50: #fff7ed;
-  --color-orange-200: #fed7aa;
-  --color-ink: #0f172a;
-  --color-muted: #475569;
-  --color-line: #e2e8f0;
-  --color-ok: #15803d;
-  --color-danger: #b91c1c;
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+/* Same design tokens as the Maya Hospital Reception app. */
+:root {
+  --navy-900: #12314e;
+  --navy-800: #123f7a;
+  --blue-700: #0062bd;
+  --blue-300: #add4fb;
+  --sky-200: #c9e5fd;
+  --slate-600: #50677d;
+  --mist-100: #cfe5f7;
+  --line-200: #d9e8f5;
+  --line-100: #e8f1f8;
+  --row-line: #123f7a17;
+  --surface-50: #f7fbff;
+  --surface-100: #edf6ff;
+  --surface-200: #e5f2ff;
+  --white: #fff;
+  --ok-bg: #ebfaf4;
+  --ok-fg: #007d63;
+  --warn-bg: #fff7e6;
+  --warn-fg: #985900;
+  --bad-bg: #fff1f4;
+  --bad-fg: #c51b46;
+  --info-bg: #edf6ff;
+  --info-fg: #123f7a;
+  --grad-page: linear-gradient(117deg, #f6fbff 0%, #fff 83%);
+  --grad-nav: linear-gradient(92deg, #12314e 0%, #123f7a 89%);
+  --grad-primary: linear-gradient(120deg, #12314e 0%, #123f7a 89%);
+  --grad-soft: linear-gradient(128deg, #f7fbff 0%, #e5f2ff 89%);
+  --grad-nav-active: linear-gradient(151deg, #c9e5fd 0%, #add4fb 83%);
+  --grad-metric-1: linear-gradient(126deg, #c9e5fd 0%, #add4fb 83%);
+  --grad-metric-2: linear-gradient(126deg, #eaf9ff 0%, #c2e6f4 83%);
+  --grad-metric-3: linear-gradient(126deg, #e4eeff 0%, #cbdefa 83%);
+  --grad-metric-4: linear-gradient(126deg, #e5f5fc 0%, #c1dfff 83%);
+  --radius-card: 30px;
+  --radius-panel: 24px;
+  --radius-head: 18px;
+  --radius-control: 14px;
+  --radius-button: 14px;
+  --radius-small: 10px;
+  --radius-pill: 999px;
+  --shadow-pop: 0 18px 40px #12314e1f;
+  --shadow-dialog: 0 30px 80px #12314e38;
+  --font-brand: var(--font-cinzel), "Cinzel", Georgia, serif;
+  --font-sans: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+  --font-alt: var(--font-montserrat-alt), "Montserrat Alternates", var(--font-sans);
+  --nav-width: 300px;
+  --toolbar-height: 104px;
+  --content-max: 1480px;
+  --gutter: 64px;
+  --ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --dur-hover: 0.3s;
+  --dur-pop: 0.45s;
+  --dur-panel: 0.6s;
+  --dur-enter: 0.8s;
 }
 
-html,
+html {
+  overflow-y: scroll;
+}
+
 body {
-  background: #ffffff;
-  color: var(--color-ink);
+  background: var(--grad-page) fixed;
+  min-height: 100vh;
+  color: var(--navy-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
-/* Large, high-contrast figures for totals and stock. */
-.figure {
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
+button {
+  cursor: pointer;
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-orange);
+:where(:focus-visible) {
+  outline: 2px solid var(--blue-700);
   outline-offset: 2px;
+}
+
+::selection {
+  background: var(--sky-200);
+  color: var(--navy-900);
+}
+
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: var(--white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--navy-800) padding-box;
+  border: 4px solid #0000;
+  border-radius: 6px;
+  min-height: 48px;
+}
+
+@media (max-width: 1400px) {
+  :root {
+    --gutter: 40px;
+    --nav-width: 280px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (max-height: 800px) {
+  :root {
+    --toolbar-height: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  :before,
+  :after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  body:has([data-print-area]) * {
+    visibility: hidden;
+  }
+  :is(body:has([data-print-area]) [data-print-area], body:has([data-print-area]) [data-print-area] *) {
+    visibility: visible;
+  }
+  [data-print-area] {
+    background: #fff;
+    padding: 32px;
+    position: fixed;
+    inset: 0;
+  }
 }

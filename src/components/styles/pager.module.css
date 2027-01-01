@@ -1,0 +1,127 @@
+/* Pagination. Ported from the Maya Hospital Reception app so both apps look the same. */
+
+.root {
+  margin-top:24px;
+  container-type:inline-size;
+}
+
+.row {
+  flex-direction:column;
+  gap:14px;
+  display:flex;
+}
+
+.summary,.compact {
+  color:var(--slate-600);
+  font-family:var(--font-alt);
+  font-variant-numeric:tabular-nums;
+  font-size:14px;
+  font-weight:400;
+}
+
+.nav {
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  display:flex;
+}
+
+.numbers {
+  align-items:center;
+  gap:6px;
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:none;
+}
+
+.compact {
+  color:var(--navy-900);
+  white-space:nowrap;
+}
+
+.number,.step {
+  border-radius:var(--radius-control);
+  min-width:44px;
+  height:44px;
+  color:var(--navy-800);
+  font-variant-numeric:tabular-nums;
+  transition:background-color var(--dur-hover) ease, color var(--dur-hover) ease, opacity var(--dur-hover) ease;
+  background:0 0;
+  border:0;
+  padding:0 12px;
+  font-size:14px;
+  font-weight:500;
+}
+
+.step {
+  background:var(--grad-soft);
+  padding:0 16px;
+}
+
+.number:hover,.step:hover {
+  background:var(--surface-200);
+}
+
+.number[aria-current=page] {
+  background:var(--navy-800);
+  color:var(--white);
+  cursor:default;
+}
+
+.step[aria-disabled=true] {
+  opacity:.5;
+  cursor:default;
+}
+
+.gap {
+  min-width:20px;
+  color:var(--slate-600);
+  text-align:center;
+}
+
+@container (min-width:620px) {
+  .row {
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .numbers {
+    display:flex;
+  }
+
+  .compact {
+    display:none;
+  }
+}
+
+@container (max-width:260px) {
+  .compact {
+    display:none;
+  }
+
+  .step {
+    flex:1;
+    min-width:0;
+    padding:0 4px;
+    font-size:13px;
+  }
+}
+
+@container (max-width:160px) {
+  .nav {
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .step {
+    flex:none;
+  }
+}
+
+@media print {
+  .root {
+    display:none;
+  }
+}

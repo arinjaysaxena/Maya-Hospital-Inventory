@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Phase 1 foundation in place; billing screens, sync worker and command RPCs next |
+| **Status** | Foundation in place; screens run on a dummy database (`src/lib/demo/`). Local DB wiring, sync worker and command RPCs next |
 | **Source** | *Maya Hospital Pharmacy & Inventory App — Engineer Handover* (Dec 6, 2026) |
 | **Code contracts** | [`src/lib/contracts/`](../src/lib/contracts/) (zod), the source of truth for §11 |
 | **Database** | [`supabase/migrations/`](../supabase/migrations/) |
@@ -139,7 +139,7 @@ Keyboard map: **F2** new bill · **F3** search · **F4** patient · **F6** hold/
 | Layer | Choice | Notes |
 |---|---|---|
 | Framework | Next.js 16 (App Router), React 19, TypeScript | Same stack as reception and founder apps |
-| Styling | Tailwind CSS 4, lucide-react | Royal Blue `#245BFF`; orange `#FF8A00`, `#FFF7ED`, `#FED7AA`; flat colours |
+| Styling | Tailwind CSS 4, lucide-react | Same look as the reception app: navy `#12314E` / `#123F7A`, soft blue gradients, Cinzel and Montserrat |
 | Local storage | IndexedDB via Dexie 4 | Master, stock, tabs, held bills, outbox |
 | Offline shell | Service worker (`public/sw.js`) + web manifest | Chrome/Edge "Install app", start at login |
 | Validation | zod 4 | Shared by client and server |
@@ -188,7 +188,7 @@ Keyboard map: **F2** new bill · **F3** search · **F4** patient · **F6** hold/
 inventory/
 ├─ docs/ARCHITECTURE.md
 ├─ supabase/migrations/         SQL schema, RLS, triggers, RPCs
-├─ public/                      icon.svg, sw.js
+├─ public/                      brand/, sw.js
 └─ src/
    ├─ app/
    │  ├─ (counter)/             billing, tabs, purchase, stock

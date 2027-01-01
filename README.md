@@ -21,10 +21,17 @@ npm test                     # domain unit tests (GST maths, invoice numbers)
 npm run typecheck && npm run lint
 ```
 
+### Demo data
+
+`npm run dev` fills every screen with made-up records so the pages can be reviewed without Supabase.
+They live only in your browser (`localStorage`); reset them in Admin → Settings. Builds show
+"Awaiting configuration" instead, unless `NEXT_PUBLIC_DEMO_DATA=1` is set at build time.
+
 Apply the schema to a Supabase project with the Supabase CLI (`supabase db push`) or by running the
 files in `supabase/migrations/` in order in the SQL editor.
 
 ## Status
 
 Phase 1 foundation: schema, contracts, GST/numbering domain logic, app shell, PWA manifest and
-service worker, `/api/v1/health`. Billing screens, sync worker and `apply_command` RPCs are next.
+service worker, `/api/v1/health`. All screens are built against the dummy database in `src/lib/demo/`.
+Next: connect them to the local database, then the sync worker and `apply_command` RPCs.

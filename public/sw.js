@@ -1,7 +1,10 @@
 // App-shell service worker: lets the installed app open with no internet.
 // Data never comes from here — it lives in IndexedDB and syncs via /api/v1/sync.
-const CACHE = "maya-shell-v1";
-const SHELL = ["/", "/manifest.webmanifest", "/icon.svg"];
+const CACHE = "maya-shell-v2";
+const SHELL = [
+  "/", "/billing", "/purchase", "/stock", "/reports", "/packages", "/admin",
+  "/manifest.webmanifest", "/brand/emblem-white.png", "/brand/emblem.png", "/brand/icon-192.png",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));

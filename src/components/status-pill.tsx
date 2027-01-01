@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Cloud, CloudOff, Settings2 } from "lucide-react";
 import type { HealthResponse } from "@/lib/contracts/sync";
+import { Badge, type Tone } from "./ui";
 
 type State =
   | { kind: "checking" }
@@ -47,22 +48,21 @@ export function StatusPill() {
     };
   }, []);
 
-  const styles: Record<State["kind"], [string, string, typeof Cloud]> = {
-    checking: ["bg-white text-muted border-line", "Checking…", Cloud],
-    online: ["bg-royal-50 text-royal border-royal", "Online", Cloud],
-    offline: ["bg-orange-50 text-ink border-orange-200", "Offline", CloudOff],
-    unreachable: ["bg-orange-50 text-ink border-orange-200", "Cloud unreachable", CloudOff],
-    awaiting: ["bg-white text-muted border-line", "Cloud: awaiting configuration", Settings2],
+  const styles: Record<State["kind"], [Tone, string, typeof Cloud]> = {
+    checking: ["muted", "Checking…", Cloud],
+    online: ["ok", "Online", Cloud],
+    offline: ["warn", "Offline", CloudOff],
+    unreachable: ["warn", "Cloud unreachable", CloudOff],
+    awaiting: ["muted", "Cloud: awaiting configuration", Settings2],
   };
-  const [cls, label, Icon] = styles[state.kind];
+  const [tone, label, Icon] = styles[state.kind];
 
   return (
-    <span
-      role="status"
-      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm font-medium ${cls}`}
-    >
-      <Icon size={16} aria-hidden />
-      {label}
+    <span role="status">
+      <Badge tone={tone}>
+        <Icon size={15} style={{ marginRight: 8 }} aria-hidden />
+        {label}
+      </Badge>
     </span>
   );
 }
