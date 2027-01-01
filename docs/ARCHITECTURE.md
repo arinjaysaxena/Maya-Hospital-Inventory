@@ -219,7 +219,7 @@ month.
 | Registers | `h1_register`, `narcotic_register` (running balance per batch) |
 | Packages | `packages`, `package_kit_items`, `tabs`, `tab_lines` |
 | Stock control | `transfers`, `adjustments`, `stock_counts`, `stock_count_lines` |
-| Platform | `users`, `devices`, `counters`, `invoice_series`, `settings`, `whatsapp_messages`, `command_log`, `audit_log` |
+| Platform | `users`, `devices`, `counters`, `invoice_series`, `settings`, `whatsapp_messages`, `daily_digests`, `command_log`, `audit_log` |
 
 ```
 salts ──< composition_salts >── compositions ──< products ──< batches ──< stock_movements >── stores
@@ -661,12 +661,14 @@ An existing `(product_id, batch_no)` is reused; the server returns the mapped `b
 
 ## 12. Background jobs
 
+`/api/v1/digest/test` (local development only; 404 in a deployed build) reports which owner-update channels are configured and sends the demo update to the owner set in the environment.
+
 Vercel Cron calls `/api/cron/*` with `Authorization: Bearer $CRON_SECRET`. These are not client contracts.
 
 | Route | Schedule | Work |
 |---|---|---|
 | `/api/cron/whatsapp-dispatch` | Every minute | Send queued messages; retry failures |
-| `/api/cron/daily-digest` | 21:00 IST | Sales summary to owner; low-stock list |
+| `/api/cron/daily-digest` | 21:00 IST | **Implemented.** Sales, purchases, low stock, expiry and approvals to the owner on WhatsApp and Gmail ([DAILY_UPDATE.md](DAILY_UPDATE.md)) |
 | `/api/cron/expiry` | 00:05 IST | Quarantine expired batches; 90/60/30-day alerts; weekly near-expiry list |
 | `/api/cron/stale-devices` | Hourly | Flag devices without sync for 24 h |
 
@@ -682,7 +684,7 @@ cancelled bill, shift close summary. Recipients are settings; every message is l
 | Database | Supabase project (shared with reception/founder or separate — open question) |
 | Migrations | `supabase/migrations/*.sql`, applied in order with `supabase db push` |
 | Counter install | Chrome/Edge "Install app", pinned to taskbar, start at login; `--kiosk-printing` for silent print |
-| Environment | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (cron only), `CRON_SECRET`, `WHATSAPP_PROVIDER`, `WHATSAPP_API_KEY` |
+| Environment | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (cron only), `CRON_SECRET`, `WHATSAPP_PROVIDER`, `WHATSAPP_API_KEY`, `WHATSAPP_PHONE_NUMBER_ID`, `OWNER_WHATSAPP_NUMBER`, `OWNER_EMAIL`, `GMAIL_USER`, `GMAIL_APP_PASSWORD` |
 | Checks | `npm test` (domain), `npm run typecheck`, `npm run lint`, `npm run build` |
 
 ## 14. Release phases
@@ -713,6 +715,7 @@ numbers, stock correct · every stock change in the ledger with user, device and
 | D8 | PIN unlocks a cached per-user session | Offline records still carry the real user's identity and RLS |
 | D9 | Accept and flag late-discovered problems on offline bills | The bill is already a legal document in the patient's hand |
 | D10 | Browser printing first; Tauri only if silent printing requires it | Keeps a single web codebase |
+| D11 | Owner number and email are environment variables; `daily_digests` has one row per day and channel | Set by the owner's request; a repeated cron run cannot message twice |
 
 ## 16. Open questions
 
@@ -722,7 +725,7 @@ These do not change the architecture; each is isolated behind one component.
 |---|---|
 | Number of counters and PCs, and their stores | `counters`, `invoice_series` setup |
 | Shared Supabase project with reception/founder apps? | `/patients/search` handler and `patient_ref` resolution |
-| WhatsApp provider and recipient numbers | `lib/whatsapp/provider.ts`, settings |
+| Recipients for WhatsApp messages other than the daily update (Meta Cloud API is the provider) | settings |
 | Thermal, A4 or both; printer models | Print templates; possible Tauri wrapper |
 | Existing software and export formats | `/imports/*` mappers |
 | Licensed drug database budget | Master import source |

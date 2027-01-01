@@ -9,11 +9,12 @@ import * as act from "@/lib/demo/actions";
 import { change, notify, resetDemo, useDb } from "@/lib/demo/store";
 import type { Staff } from "@/lib/demo/types";
 import { count, parseQty, parseRupees, rupees, showDate, showTime } from "@/lib/domain/format";
+import { OwnerUpdate } from "./owner-update";
 import x from "@/components/styles/extra.module.css";
 
 const SECTIONS = [
   { value: "approvals", label: "Approvals" }, { value: "medicines", label: "Medicines" }, { value: "staff", label: "Staff" },
-  { value: "settings", label: "Settings" }, { value: "audit", label: "Audit log" },
+  { value: "owner", label: "Owner update" }, { value: "settings", label: "Settings" }, { value: "audit", label: "Audit log" },
 ] as const;
 const ROLES: Record<Staff["role"], string> = { admin: "Admin", pharmacist: "Pharmacist", storekeeper: "Storekeeper", accountant: "Accountant" };
 
@@ -193,6 +194,7 @@ function Admin() {
         {tab === "approvals" && <Approvals />}
         {tab === "medicines" && <Medicines />}
         {tab === "staff" && <StaffList />}
+        {tab === "owner" && <OwnerUpdate />}
         {tab === "settings" && <Settings key={s.seededAt} />}
         {tab === "audit" && <Audit />}
       </div>

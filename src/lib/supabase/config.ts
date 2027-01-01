@@ -9,5 +9,5 @@ export function supabaseConfig(): { url: string; anonKey: string } | null {
 }
 
 export function whatsappConfigured(): boolean {
-  return Boolean(process.env.WHATSAPP_PROVIDER && process.env.WHATSAPP_API_KEY);
+  return Boolean(process.env.WHATSAPP_PROVIDER === "meta" && process.env.WHATSAPP_API_KEY && process.env.WHATSAPP_PHONE_NUMBER_ID);
 }

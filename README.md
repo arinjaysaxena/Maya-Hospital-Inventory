@@ -35,3 +35,9 @@ files in `supabase/migrations/` in order in the SQL editor.
 Phase 1 foundation: schema, contracts, GST/numbering domain logic, app shell, PWA manifest and
 service worker, `/api/v1/health`. All screens are built against the dummy database in `src/lib/demo/`.
 Next: connect them to the local database, then the sync worker and `apply_command` RPCs.
+
+## Daily update to the owner
+
+Around 9 pm IST the owner gets the day's pharmacy and inventory update on WhatsApp and Gmail. Recipients and
+keys are environment variables. Set-up steps: [docs/DAILY_UPDATE.md](docs/DAILY_UPDATE.md). Preview and test it in
+**Admin → Owner update**.
